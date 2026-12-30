@@ -190,7 +190,7 @@
     translate:calc(var(--on) * clamp(-1, var(--d), 1) * 3.4cqw) 0;
     scale:calc(1 + (1 - var(--far)) * var(--on) * 0.1);
     transition:left .62s var(--ease), top .62s var(--ease), width .62s var(--ease), translate .55s var(--ease), scale .55s var(--ease), opacity .45s ease, filter .45s ease;
-    animation:rack-settle 1.2s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay:calc(var(--i) * 0.12s);
+    animation:rack-settle 1.2s var(--ease) both; animation-delay:calc(var(--i) * 0.12s);
     -webkit-tap-highlight-color:transparent; outline:none;
   }
   .rack-item.on{ z-index:10; }
