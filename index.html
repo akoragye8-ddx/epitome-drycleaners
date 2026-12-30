@@ -147,7 +147,7 @@
   .hero-actions{ display:flex; gap:16px; flex-wrap:wrap; }
 
   .hero-visual{
-    --rail:13; --edge:64deg; --ease:cubic-bezier(0.2, 0.8, 0.2, 1);
+    --rail:13; --edge:46deg; --ease:cubic-bezier(0.22, 1, 0.36, 1);
     position:relative; grid-column:2; grid-row:1; overflow:hidden; container-type:inline-size;
     aspect-ratio:5/4; max-height:calc(var(--hero-h) - 80px);
     border-radius:24px; background:#4a3a2f;
@@ -189,26 +189,29 @@
     transform-origin:50% calc(var(--hook) * 100%);
     translate:calc(var(--on) * clamp(-1, var(--d), 1) * 3.4cqw) 0;
     scale:calc(1 + (1 - var(--far)) * var(--on) * 0.1);
-    transition:left .8s var(--ease), top .8s var(--ease), width .8s var(--ease), translate .7s var(--ease), scale .7s var(--ease), opacity .5s ease, filter .5s ease;
-    animation:rack-hang 3.6s ease-out both; animation-delay:calc(var(--i) * 0.22s);
+    transition:left .62s var(--ease), top .62s var(--ease), width .62s var(--ease), translate .55s var(--ease), scale .55s var(--ease), opacity .45s ease, filter .45s ease;
+    animation:rack-settle 1.2s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay:calc(var(--i) * 0.12s);
     -webkit-tap-highlight-color:transparent; outline:none;
   }
   .rack-item.on{ z-index:10; }
-  .rack-item:hover{ animation:rack-hang-b 3.6s ease-out both; animation-delay:0s; }
   .rack-item:focus-visible{ outline:2px solid #FFD27A; outline-offset:4px; border-radius:6px; }
-  .rack-sway{ display:block; width:100%; height:100%; transform-origin:50% calc(var(--hook) * 100%); animation:rack-idle 7s ease-in-out infinite; animation-delay:calc(var(--i) * -2.3s); }
+  .rack-sway{ display:block; width:100%; height:100%; transform-origin:50% calc(var(--hook) * 100%); animation:rack-idle 9s ease-in-out infinite; animation-delay:calc(var(--i) * -3.1s); }
   .rack-flip{
     display:block; width:100%; height:100%; pointer-events:auto; transform-origin:50% calc(var(--hook) * 100%);
-    transform:perspective(900px) rotateY(calc(var(--far) * var(--edge))); transition:transform .8s var(--ease);
+    transform:perspective(1100px) rotateY(calc(var(--far) * var(--edge))); transition:transform .62s var(--ease);
+    will-change:transform;
   }
   .rack-item img{ display:block; width:100%; height:100%; filter:drop-shadow(0 1.2cqw 1.4cqw rgba(0,0,0,0.38)); }
 
   /* Opened: the chosen garment lifts to the middle and the rest of the rack fades back. */
-  .hero-visual[data-view="focus"] .rack-item{ opacity:0; filter:blur(8px); animation:none; }
+  .hero-visual[data-view="focus"] .rack-item{ opacity:0; filter:blur(6px); }
   .hero-visual[data-view="focus"] .rack-item.is-focus{
-    --rail:9.5; --x:calc((100 - var(--fw)) / 2); --w:var(--fw); opacity:1; filter:none;
+    --rail:11.2; --x:calc((100 - var(--fw)) / 2); --w:var(--fw); opacity:1; filter:none;
   }
-  .hero-visual[data-view="focus"] .rack-rail, .hero-visual[data-view="focus"] .rack-pole{ opacity:0; }
+  .hero-visual[data-view="focus"] .rack-flip{ transform:perspective(1100px) rotateY(0deg); }
+  .hero-visual[data-view="focus"] .rack-wall{ filter:brightness(0.92); transition:filter .6s ease; }
+  .hero-visual[data-view="focus"] .rack-rail{ opacity:0.9; }
+  .hero-visual[data-view="focus"] .rack-pole{ opacity:0.25; }
   .hero-chips{ transition:opacity .4s ease; }
   .hero-visual[data-view="focus"] .hero-chips{ opacity:0; }
   .rack-ui{ position:absolute; inset:0; z-index:12; pointer-events:none; }
@@ -228,16 +231,11 @@
   .rack-info .btn{ padding:11px 22px; font-size:13px; border-radius:999px; background:#fff; color:var(--navy); }
   .rack-link{ color:#fff; font-size:13px; font-weight:600; text-decoration:underline; text-underline-offset:4px; }
   .rack-ui button{ cursor:pointer; font:inherit; }
-  @media (hover:none){ .hero-visual{ --edge:36deg; } }   /* no hover on touch screens: keep them readable */
-  @keyframes rack-hang{
-    0%{ transform:rotate(5deg); } 12%{ transform:rotate(-4deg); } 25%{ transform:rotate(3deg); } 38%{ transform:rotate(-2.1deg); }
-    51%{ transform:rotate(1.4deg); } 64%{ transform:rotate(-0.8deg); } 77%{ transform:rotate(0.4deg); } 89%{ transform:rotate(-0.15deg); } 100%{ transform:rotate(0); }
+  @media (hover:none){ .hero-visual{ --edge:28deg; } }   /* no hover on touch screens: keep them readable */
+  @keyframes rack-settle{
+    0%{ transform:rotate(1.8deg); } 60%{ transform:rotate(-0.5deg); } 100%{ transform:rotate(0); }
   }
-  @keyframes rack-hang-b{
-    0%{ transform:rotate(5deg); } 12%{ transform:rotate(-4deg); } 25%{ transform:rotate(3deg); } 38%{ transform:rotate(-2.1deg); }
-    51%{ transform:rotate(1.4deg); } 64%{ transform:rotate(-0.8deg); } 77%{ transform:rotate(0.4deg); } 89%{ transform:rotate(-0.15deg); } 100%{ transform:rotate(0); }
-  }
-  @keyframes rack-idle{ 0%,100%{ transform:rotate(-0.6deg); } 50%{ transform:rotate(0.6deg); } }
+  @keyframes rack-idle{ 0%,100%{ transform:rotate(-0.25deg); } 50%{ transform:rotate(0.25deg); } }
 
   /* HERO REFRESH: soft color glow, pill badge, rounded buttons, trust row, glass chips */
   .hero{
@@ -1338,7 +1336,7 @@ if (!reduceMotion) {
         setActive(peekAt === items.length ? -1 : peekAt);
       }
       tick();
-      peekTimer = setInterval(tick, 2400);
+      peekTimer = setInterval(tick, 3200);
     }, delay);
   }
   function openFocus(i) {
@@ -1357,7 +1355,7 @@ if (!reduceMotion) {
     items.forEach(function(it) { it.classList.remove('is-focus'); it.tabIndex = 0; });
     setActive(-1);
     back.focus({ preventScroll: true });
-    startPeek(5000);
+    startPeek(4500);
   }
   function step(n) { if (focused >= 0) openFocus((focused + n + items.length) % items.length); }
 
@@ -1365,12 +1363,12 @@ if (!reduceMotion) {
     it.addEventListener('pointerenter', function() { if (focused < 0) { stopPeek(); setActive(i); } });
     it.addEventListener('focus', function() { if (focused < 0) { stopPeek(); setActive(i); } });
     it.addEventListener('blur', function() {
-      if (focused < 0 && !scene.matches(':hover')) { setActive(-1); startPeek(5000); }
+      if (focused < 0 && !scene.matches(':hover')) { setActive(-1); startPeek(4500); }
     });
     it.addEventListener('click', function(e) { e.preventDefault(); openFocus(i); });
   });
   scene.addEventListener('pointerleave', function() {
-    if (focused < 0) { setActive(-1); startPeek(5000); }
+    if (focused < 0) { setActive(-1); startPeek(4500); }
   });
   closeBtn.addEventListener('click', closeFocus);
   visual.querySelector('.rack-prev').addEventListener('click', function() { step(-1); });
@@ -1388,7 +1386,7 @@ if (!reduceMotion) {
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function(entries) {
       visible = entries[0].isIntersecting;
-      if (visible) startPeek(2500); else stopPeek();
+      if (visible) startPeek(3000); else stopPeek();
     }, { threshold: 0.3 }).observe(visual);
   } else {
     startPeek(3200);
